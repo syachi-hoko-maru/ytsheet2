@@ -4,7 +4,9 @@ const gameSystem = 'sw2';
 window.onload = function() {
   setName('itemName');
   checkCategory();
+  
   changeColor();
+  deleteLoadingArea();
 }
 
 // 送信前チェック ----------------------------------------
@@ -14,9 +16,7 @@ function formCheck(){
     form.itemName.focus();
     return false;
   }
-  if(form.protect.value === 'password' && form.pass.value === ''){
-    alert('パスワードが入力されていません。');
-    form.pass.focus();
+  if(!formPasswordCheck()){
     return false;
   }
   return true;

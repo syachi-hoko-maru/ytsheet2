@@ -4,18 +4,14 @@
 <head>
 <TMPL_INCLUDE NAME="../_common/sheet-head.html">
 </head>
-<body id="item">
+<body id="item" data-system="<TMPL_IF modeZero>sw2.0<TMPL_ELSE>sw2.5</TMPL_IF>">
   <header>
     <h1><a href="./?type=i"><TMPL_VAR title></a></h1>
     <nav>
-      <ul>
-        <TMPL_LOOP Menu><li class="<TMPL_VAR SIZE>"><a <TMPL_VAR TYPE>="<TMPL_VAR VALUE>"><TMPL_VAR TEXT></a>
-        </TMPL_LOOP>
-        <li><a onclick="nightModeChange()" class="nightmode-icon" title="ナイトモード"></a>
-      </ul>
+      <TMPL_INCLUDE NAME="../_common/sheet-menu.html">
     </nav>
   </header>
-  <div class="header-back-name"><TMPL_VAR titleName> - <TMPL_VAR title></div>
+  <div class="header-back-name"><b><TMPL_VAR titleName> - <TMPL_VAR title></b></div>
   
   <TMPL_IF error>
   <aside id="error">
@@ -84,7 +80,7 @@
     
     <article class="item">
       <div id="area-name">
-        <h1><TMPL_VAR magic><TMPL_VAR itemName></h1>
+        <h1><TMPL_VAR icon><TMPL_VAR itemName></h1>
         <div class="price">基本取引価格：<TMPL_VAR price></div>
       </div>
       
@@ -151,16 +147,12 @@
         製作者：<TMPL_VAR author>
       </div>
     </article>
-    <div class="back-button"><a href="./?type=i">⏎</a></div>
-    <TMPL_IF image><div id="image-box" onclick="closeImage()">
-      <img src="<TMPL_VAR imageSrc>" id="image-box-image">
-    </div></TMPL_IF> 
   </main>
   <TMPL_INCLUDE NAME="skin-add/sheet-sidebar.html">
 
   <footer>
     <p class="notes">(C)Group SNE「ソード・ワールド2.0／2.5」</p>
-    <p class="copyright">©<a href="https://yutorize.2-d.jp">ゆとらいず工房</a>「ゆとシートⅡ」ver.<TMPL_VAR ver></p>
+    <p class="copyright">©<a href="https://yutorize.work">ゆとらいず工房</a>「ゆとシートⅡ」ver.<TMPL_VAR ver></p>
   </footer>
 </body>
 

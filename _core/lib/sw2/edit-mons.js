@@ -10,6 +10,7 @@ window.onload = function() {
   checkMount();
 
   changeColor();
+  deleteLoadingArea();
 }
 
 // 送信前チェック ----------------------------------------
@@ -19,30 +20,17 @@ function formCheck(){
     form.monsterName.focus();
     return false;
   }
-  if(form.protect.value === 'password' && form.pass.value === ''){
-    alert('パスワードが入力されていません。');
-    form.pass.focus();
+  if(!formPasswordCheck()){
     return false;
   }
   return true;
 }
 
-// 名前 ----------------------------------------
-function setName(){
-  let m = ruby(form.monsterName.value);
-  let c = ruby(form.characterName.value);
-  document.querySelector('#header-menu > h2 > span').innerHTML = c && m ? `${c}<small>（${m}）</small>` : (c || m || '(名称未入力)');
-
-  function vCheck(id){
-    if(form[id]){ return form[id].value; }
-    else { return '' }
-  }
-}
 // 騎獣 ----------------------------------------
 let mountFlag = 0;
 function checkMount(){
   mountFlag = form.mount.checked ? 1 : 0;
-  form.classList.toggle('mount', mountFlag);
+  document.body.classList.toggle('mount', mountFlag);
 }
 function checkLevel(){
   if(mountFlag){
