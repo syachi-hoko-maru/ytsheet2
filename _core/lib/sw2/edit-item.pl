@@ -202,6 +202,7 @@ sub renderDataList {
   </datalist>
   <datalist id="list-category">
     <option value="〈ソード〉">
+    <option value="〈カタナ〉">
     <option value="〈アックス〉">
     <option value="〈スピア〉">
     <option value="〈メイス〉">

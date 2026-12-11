@@ -6,6 +6,7 @@ package data;
 
 our @weapons = (
   ['ソード',        'sword'],
+  ['カタナ',        'katana'],
   ['アックス',      'axe'],
   ['スピア',        'spear'],
   ['メイス',        'mace'],

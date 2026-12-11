@@ -903,6 +903,21 @@ function checkFeats(){
           if(!f2 || level < 13) { (auto) ? box.value = "命中強化Ⅰ" : cL.add("error") }
         }
       }
+      else if (feat.match(/妖術追加/)){
+        if(lv['App'] < 1){ cL.add("error"); }
+        if(feat.match(/Ⅰ$/)){
+          if     (f3 && lv['App'] >= 13) { (auto) ? box.value = "妖術追加Ⅲ" : cL.add("mark") }
+          else if(f2 && lv['App'] >=  7) { (auto) ? box.value = "妖術追加Ⅱ" : cL.add("mark") }
+        }
+        else if(feat.match(/Ⅱ$/)){
+          if     (f3 && lv['App'] >= 13) { (auto) ? box.value = "妖術追加Ⅲ" : cL.add("mark") }
+          else if(!f2 || lv['App'] <  7) { (auto) ? box.value = "妖術追加Ⅰ" : cL.add("error") }
+        }
+        else if(feat.match(/Ⅲ$/)){
+          if     (!f2 || lv['App'] <  7) { (auto) ? box.value = "妖術追加Ⅰ" : cL.add("error") }
+          else if(!f3 || lv['App'] < 13) { (auto) ? box.value = "妖術追加Ⅱ" : cL.add("error") }
+        }
+      }
       else if (feat.match(/連続賦術/)){
         if(lv['Alc'] < 5){ cL.add("error"); }
       }
@@ -1184,6 +1199,9 @@ function checkFeats(){
       else if(feat === "鎧防護点増加")  { feats['鎧防護点増加'] = 2; }
       else if(feat === "鎧防護点超増加"){ feats['鎧防護点増加'] = 4; }
       else if(feat === "心眼"){ feats['心眼'] = 4; }
+      else if(feat === "妖術追加Ⅰ"){ feats['妖術追加'] = 1; }
+      else if(feat === "妖術追加Ⅱ"){ feats['妖術追加'] = 2; }
+      else if(feat === "妖術追加Ⅲ"){ feats['妖術追加'] = 3; }
       else { feats[feat] = true; }
       
       cL.remove("fail","hidden");
@@ -1216,6 +1234,7 @@ function checkCraft() {
       const visibleRows = cLv + (
             (cId === 'Bar') ? (feats['呪歌追加'] || 0)
           : (cId === 'War') ? (feats['鼓咆陣率追加'] || 0)
+          : (cId === 'App') ? (feats['妖術追加'] || 0)
           : (cId === 'Art' && lv.Art === 16) ? 1
           : (cId === 'Art' && lv.Art === 17) ? 2
           : 0

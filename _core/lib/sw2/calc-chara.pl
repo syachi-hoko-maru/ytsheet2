@@ -203,6 +203,7 @@ sub dataCalc {
       $pc{buildupAddRiding    }++ if $pc{'seekerBuildup'.$_} eq '騎芸';
       $pc{buildupAddAlchemy   }++ if $pc{'seekerBuildup'.$_} eq '賦術';
       $pc{buildupAddCommand   }++ if $pc{'seekerBuildup'.$_} eq '鼓咆';
+      $pc{buildupAddAppar     }++ if $pc{'seekerBuildup'.$_} eq '妖術';
       $pc{buildupAddDivination}++ if $pc{'seekerBuildup'.$_} eq '占瞳';
       $pc{buildupAddPotential }++ if $pc{'seekerBuildup'.$_} eq '魔装';
       $pc{buildupAddSeal      }++ if $pc{'seekerBuildup'.$_} eq '呪印';
@@ -438,6 +439,9 @@ sub dataCalc {
       elsif($feat eq '鼓咆陣率追加Ⅰ')  { $pc{commandAddition} = 1; }
       elsif($feat eq '鼓咆陣率追加Ⅱ')  { $pc{commandAddition} = 2; }
       elsif($feat eq '鼓咆陣率追加Ⅲ')  { $pc{commandAddition} = 3; }
+      elsif($feat eq '妖術追加Ⅰ')  { $pc{apparAddition} = 1; }
+      elsif($feat eq '妖術追加Ⅱ')  { $pc{apparAddition} = 2; }
+      elsif($feat eq '妖術追加Ⅲ')  { $pc{apparAddition} = 3; }
       elsif($feat eq '抵抗強化Ⅰ')  { $pc{resistEnhance} = 1; }
       elsif($feat eq '抵抗強化Ⅱ')  { $pc{resistEnhance} = 2; }
       elsif($feat eq '武器ダメージ増加')  { $pc{weaponDamageUp} = 2; }

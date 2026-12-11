@@ -499,6 +499,14 @@ sub upgradeCharaData {
         $pc{"language${n}Talk"} = $pc{"language${n}Talk"} ? 'auto' : '';
         $pc{"language${n}Read"} = $pc{"language${n}Read"} ? 'auto' : '';
       }
+      if(($pc{lvGua}) && $pc{"language${n}"} =~ /古代シナノシマ語/){
+        $pc{"language${n}Talk"} = $pc{"language${n}Talk"} ? 'auto' : '';
+        $pc{"language${n}Read"} = $pc{"language${n}Read"} ? 'auto' : '';
+      }
+      if(($pc{lvApp}) && $pc{"language${n}"} =~ /古代シナノシマ語/){
+        $pc{"language${n}Talk"} = $pc{"language${n}Talk"} ? 'auto' : '';
+      }
+
       if(($pc{lvMag} || $pc{lvAlc}) && $pc{"language${n}"} =~ /魔動機文明語/){
         $pc{"language${n}Talk"} = $pc{"language${n}Talk"} ? 'auto' : '';
         $pc{"language${n}Read"} = $pc{"language${n}Read"} ? 'auto' : '';
